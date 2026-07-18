@@ -1,0 +1,9 @@
+button {
+  margin: 20px;
+  padding: 10px;
+}
+div {
+  display: none;
+  width: 250px;
+  height: 40px;
+}
