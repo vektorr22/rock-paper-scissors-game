@@ -1,24 +1,31 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>rock-paper-scissors game</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <h2>ROCK-PAPER-SCISSORS GAME</h2>
-    <p><span style="font-weight: bold;">RULES:</span>
-      <ol>
-        <li>Rock beats Scissors</li>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rock-paper-scissors game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <h2>ROCK PAPER SCISSORS GAME</h2>
+  <p><span style="font-weight: bold;">RULES:</span>
+  <ol>
+    <li>Rock beats Scissors</li>
     <li>Paper beats Rock</li>
     <li>Scissors beats Paper</li>
   </ol>
-</p>
-    <button id="play-rock">ROCK</button>
-    <button id="play-paper">PAPER</button>
-    <button id="play-scissors">SCISSORS</button>
-    <div id="display-result"></div>
-    <script src="index.js"></script>
-  </body>
+  </p>
+  <button class=" play-button play-rock"><img src="rock.svg" alt="rock icon"></button>
+  <button class=" play-button play-paper"><img src="paper.svg" alt="paper-icon"></button>
+  <button class=" play-button play-scissors"><img src="scissors.svg" alt="scissors-icon"></button>
+  <p id="display-result"></p>
+  <p id="display-move"></p>
+  <p id="display-score"></p>
+  <button id="reset-score">Reset Score</button>
+  <button id="auto-play">Autoplay</button>
+   <script src="index.js"></script>
+</body>
+
 </html>

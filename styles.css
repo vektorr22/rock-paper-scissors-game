@@ -1,9 +1,25 @@
 button {
-  margin: 20px;
-  padding: 10px;
+  margin: 5px 10px;
+  padding: 5px 10px;
+  border: none;
 }
-div {
-  display: none;
-  width: 250px;
-  height: 40px;
+
+body {
+  color: white;
+  background-color: black;
+}
+
+img {
+  width: 50px;
+}
+.play-button {
+  height: 120px;
+  width: 120px;
+  border-radius: 60px;
+  border: 2px solid white;
+  background-color: transparent;
+}
+.play-button:hover {
+  opacity: 0.8;
+  cursor: pointer;
 }

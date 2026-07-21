@@ -1,9 +1,9 @@
 //Getting all elements and assigning a variable to them
 
 const gameResult = document.getElementById("display-result");
-const playRock = document.getElementById("play-rock");
-const playPaper = document.getElementById("play-paper");
-const playScissors = document.getElementById("play-scissors");
+const playRock = document.querySelector(".play-rock");
+const playPaper = document.querySelector(".play-paper");
+const playScissors = document.querySelector(".play-scissors");
 
 //Getting computer input
 function getComputerPlayer() {
@@ -32,8 +32,6 @@ playScissors.addEventListener("click", function () {
 function showResult(message) {
   gameResult.innerHTML = message;
   gameResult.style.fontSize = "20px";
-  gameResult.style.display = "block";
-  gameResult.style.textAlign = "center";
   gameResult.style.fontWeight = "bold";
 }
 
