@@ -10,7 +10,7 @@ body {
 }
 
 img {
-  width: 50px;
+  width: 40px;
 }
 .play-button {
   height: 120px;
@@ -19,7 +19,16 @@ img {
   border: 2px solid white;
   background-color: transparent;
 }
-.play-button:hover {
+.play-button:hover,
+#auto-play:hover,
+#reset-score:hover,
+#body-theme:hover {
   opacity: 0.8;
   cursor: pointer;
+}
+.move-icon {
+  width: 35px;
+  height: 35px;
+  vertical-align: middle;
+  margin: 0 7px;
 }
