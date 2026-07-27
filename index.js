@@ -1,16 +1,19 @@
 /*
 JAVASCRIPT SKILLS IMPLEMENTED IN THIS PROJECT
---VARIABLES
+--VARIABLES ( state variables, let , const)
 --DATA TYPES (
-PRIMTIVE--STRINGS,booleans
-REFERENCE--OBJECT,functions)
---conditionals (multi I.E Sif--else-if--else)
+PRIMTIVE--STRINGS, BOOLEANS
+REFERENCE--OBJECT,FUNCTIONS)
+--CONDITIONALS (multi i.e if--else-if--else)
 --DOM (MANIPULATION,UPDATING THE UI DYNAMICALLY )
 --DEBUGGING
 --RANDOM NUMBERS
 --EVENT LISTENERS
 --OPERATORS ( ASSIGNMENT,LOGICAL,COMPARISON,ARITHMETIC,)\
 --CHANGE BACKGROUND THEME
+--setInterval()
+--clearInterval()
+
 */
 
 //Getting all elements and assigning a variable to them
@@ -24,11 +27,15 @@ const autoPlay = document.getElementById("auto-play");
 const resetScore = document.getElementById("reset-score");
 const bodyTheme = document.getElementById("body-theme");
 const buttons = document.querySelectorAll(".play-button");
+let intervalId;
 const score = {
   wins: 0,
   losses: 0,
   ties: 0,
 };
+//state variables
+let isAutoPlay = false;
+let islightMode = false;
 
 //Getting computer input
 function getComputerPlayer() {
@@ -51,6 +58,22 @@ playPaper.addEventListener("click", function () {
 });
 playScissors.addEventListener("click", function () {
   gamePlay("scissors");
+});
+
+//Autoplay game
+autoPlay.addEventListener("click", function () {
+  if (!isAutoPlay) {
+    intervalId = setInterval(function () {
+      const playerChoice = getComputerPlayer();
+      gamePlay(playerChoice);
+    }, 1000);
+    isAutoPlay = true;
+    autoPlay.innerHTML = "Stop Autoplay";
+  } else {
+    autoPlay.innerHTML = "Autoplay";
+    isAutoPlay = false;
+    clearInterval(intervalId);
+  }
 });
 
 //Displaying game results
@@ -80,23 +103,22 @@ resetScore.addEventListener("click", function () {
   getScore();
 });
 //BODY THEME
-let lightMode = false;
 bodyTheme.addEventListener("click", function () {
-  if (lightMode === false) {
+  if (!islightMode) {
     document.body.style.background = "white";
     document.body.style.color = "black";
     buttons.forEach((button) => {
       button.style.background = "black";
     });
 
-    lightMode = true;
+    islightMode = true;
   } else {
     document.body.style.background = "black";
     document.body.style.color = "white";
     buttons.forEach((button) => {
       button.style.background = "transparent";
     });
-    lightMode = false;
+    islightMode = false;
   }
 });
 //Actual gameplay
@@ -105,7 +127,6 @@ function gamePlay(playerChoice) {
   getScore();
   showMove(playerChoice, computerChoice);
   if (playerChoice === computerChoice) {
-    alert(`computer chose: ${computerChoice}`);
     score.ties++;
     showResult("THIS IS A TIE");
   } else if (
@@ -113,11 +134,9 @@ function gamePlay(playerChoice) {
     (playerChoice === "paper" && computerChoice === "scissors") ||
     (playerChoice === "scissors" && computerChoice === "rock")
   ) {
-    alert(`computer chose: ${computerChoice}`);
     score.losses++;
     showResult("YOU LOSE");
   } else {
-    alert(`computer chose: ${computerChoice}`);
     score.wins++;
     showResult("YOU WIN");
   }
